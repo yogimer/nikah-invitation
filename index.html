@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Nikah of Akbar & Suhanabanu · Sunday 27 December 2026 · Jetpur">
+<meta property="og:title" content="Nikah Invitation · Akbar & Suhanabanu">
+<meta property="og:description" content="Sunday · 27 December 2026 · Tap the seal to open">
+<meta property="og:image" content="https://yogimer.github.io/nikah-invitation/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f6e6df">
+<title>Akbar &amp; Suhanabanu · Nikah</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#7a4a55; --ink:#5a4146; --rose:#c98c8a; --blush:#f6e6df;
+  --gold:#b8895a; --gold-hi:#ecd0a2; --gold-lo:#9c7040; --pearl:#fffaf6;
+  --foil:linear-gradient(100deg,var(--gold-lo),var(--gold-hi) 45%,var(--gold) 60%,var(--gold-lo));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2e1d21;color:var(--ink);font:19px/1.6 "Cormorant Garamond",Georgia,serif;text-align:center}
+body.sealed{overflow:hidden}
+main{position:relative;max-width:460px;margin:0 auto;overflow:hidden;background:var(--blush) url(art/paper.jpg) 0 0/360px;box-shadow:0 0 60px rgba(0,0,0,.45)}
+
+/* ---------- type ---------- */
+.script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--wine);line-height:1.15}
+.title{font-size:48px}
+.arabic{font:26px/2 Amiri,serif;color:#8f6c4c}
+.caps{text-transform:uppercase;letter-spacing:.28em;font-size:12px}
+.foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+strong{font-weight:600;color:var(--wine)}
+
+/* pearl strand divider with a gold bead */
+.pearls{position:relative;width:170px;height:12px;margin:18px auto;background:radial-gradient(circle at 40% 35%,#fff 0 20%,#f1e3dc 45%,#cdb3a6 66%,transparent 70%) 0 50%/13px 11px repeat-x}
+.pearls::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;translate:-50% -50%;rotate:45deg;background:var(--foil);box-shadow:0 0 0 3px var(--blush)}
+
+/* ---------- envelope ---------- */
+#cover{position:fixed;inset:0;z-index:10;max-width:460px;margin:0 auto;overflow:hidden;perspective:1100px;background:var(--blush);transition:visibility 0s 2.7s,background-color .4s 1.2s}
+#cover.open{visibility:hidden;background-color:transparent}
+.flap{position:absolute;inset:0;transform-style:preserve-3d;filter:drop-shadow(0 3px 9px rgba(80,35,40,.32));transition:transform 1.5s cubic-bezier(.65,0,.25,1),opacity .6s ease 1.8s}
+.flap canvas{position:absolute;inset:0;width:100%;height:100%}
+.f-top canvas{clip-path:polygon(0 0,100% 0,50% 55%)}
+.f-left canvas{clip-path:polygon(0 0,50% 50%,0 100%)}
+.f-right canvas{clip-path:polygon(100% 0,50% 50%,100% 100%)}
+.f-bottom canvas{clip-path:polygon(0 100%,50% 47%,100% 100%)}
+.f-top{transform-origin:50% 0;transition-delay:.5s,1.8s}
+.f-left{transform-origin:0 50%;transition-delay:1s,1.9s}.f-right{transform-origin:100% 50%;transition-delay:1s,1.9s}
+.f-bottom{transform-origin:50% 100%;transition-delay:1.15s,2s}
+.open .f-top{transform:rotateX(115deg);opacity:0}
+.open .f-left{transform:rotateY(-105deg);opacity:0}
+.open .f-right{transform:rotateY(105deg);opacity:0}
+.open .f-bottom{transform:rotateX(-105deg);opacity:0}
+#seal{position:absolute;left:50%;top:53%;translate:-50% -50%;width:150px;height:150px;border:0;padding:0;border-radius:50%;background:transparent;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent;animation:breathe 2.4s ease-in-out infinite}
+#seal:focus-visible,.btn:focus-visible,#scratch:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.open #seal{animation:none;pointer-events:none}
+.half{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 7px 8px rgba(70,25,30,.45));transition:transform .8s cubic-bezier(.5,0,.8,.4) .12s,opacity .5s .45s}
+.h1{clip-path:polygon(0 0,56% 0,45% 34%,57% 58%,46% 100%,0 100%)}
+.h2{clip-path:polygon(56% 0,100% 0,100% 100%,46% 100%,57% 58%,45% 34%)}
+.open .h1{transform:translate(-46px,70px) rotate(-28deg);opacity:0}
+.open .h2{transform:translate(46px,56px) rotate(24deg);opacity:0}
+@keyframes breathe{50%{scale:1.06}}
+.cover-text{position:absolute;width:100%;pointer-events:none;color:var(--wine);text-shadow:0 1px 0 #fff,0 0 12px #fff,0 0 22px #fff;transition:opacity .3s}
+.cover-text.top{top:11%;font:30px Amiri,serif}
+.cover-text.bottom{bottom:9%;letter-spacing:.3em;font-size:13px;font-weight:600;text-transform:uppercase;animation:blink 2.2s ease-in-out infinite}
+.open .cover-text{animation:none;opacity:0}
+@keyframes blink{50%{opacity:.4}}
+
+/* ---------- satin ribbon over the card ---------- */
+#wrap{position:fixed;inset:0;z-index:9;max-width:460px;margin:0 auto;overflow:hidden;pointer-events:none;transition:visibility 0s 1.8s}
+#wrap.untie{visibility:hidden}
+.veil{position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.55),rgba(236,205,205,.28) 18%,rgba(255,255,255,.6) 31%,rgba(214,176,180,.3) 47%,rgba(255,255,255,.5) 62%,rgba(233,200,200,.28) 80%,rgba(255,255,255,.55));backdrop-filter:blur(1.2px);transition:clip-path 1.4s cubic-bezier(.6,0,.3,1) .35s,opacity .5s 1.2s}
+.vl{clip-path:inset(0 49.7% 0 0)}.vr{clip-path:inset(0 0 0 49.7%)}
+.untie .vl{clip-path:inset(0 100% 0 0);opacity:0}.untie .vr{clip-path:inset(0 0 0 100%);opacity:0}
+.band{position:absolute;top:50%;height:44px;width:51%;translate:0 -50%;background:linear-gradient(#d98a80,#f1aca2 22%,#fde3dc 44%,#f6c2b9 58%,#e89a90 82%,#c97d74);box-shadow:0 6px 12px rgba(110,50,50,.25);transition:transform 1.1s cubic-bezier(.55,0,.7,.35) .25s,opacity .4s .9s}
+.band-l{left:0}.band-r{right:0}
+.untie .band-l{transform:translateX(-105%)}.untie .band-r{transform:translateX(105%)}
+.bow{position:absolute;left:50%;top:50%;width:min(300px,78vw);aspect-ratio:1;translate:-50% -28%;filter:drop-shadow(0 10px 12px rgba(110,50,50,.3))}
+.bow i{position:absolute;inset:0;background:url(bow.png) 0 0/100% 100%;transform-origin:50% 28%}
+.bow .bl{-webkit-mask:linear-gradient(90deg,#000 46%,#0000 53%);mask:linear-gradient(90deg,#000 46%,#0000 53%)}
+.bow .br{-webkit-mask:linear-gradient(270deg,#000 46%,#0000 53%);mask:linear-gradient(270deg,#000 46%,#0000 53%)}
+.bow .bk{-webkit-mask:radial-gradient(13% 13% at 50% 28%,#000 55%,#0000);mask:radial-gradient(13% 13% at 50% 28%,#000 55%,#0000)}
+.untie .bow{animation:tug .3s ease-out}
+.untie .bow .bk{transition:transform .35s ease-in,opacity .35s ease-in;transform:scale(.6);opacity:0}
+.untie .bow .bl,.untie .bow .br{transition:transform 1.1s cubic-bezier(.5,0,.75,.35) .12s,opacity .45s .5s;opacity:0}
+.untie .bow .bl{transform:translate(-75%,70%) rotate(-42deg) scale(.85)}
+.untie .bow .br{transform:translate(75%,70%) rotate(42deg) scale(.85)}
+@keyframes tug{40%{scale:1.05 .96}}
+
+/* ---------- hero card ---------- */
+#hero{position:relative;height:100svh;min-height:640px;display:grid;place-items:center}
+#card{position:absolute;inset:0;width:100%;height:100%}
+.names{position:relative;width:66%;padding-top:5vh;text-shadow:0 1px 0 #fff}
+.names .arabic{font-size:21px}
+.names .caps{font-size:11px;margin:10px 0}
+.names h1{font-size:68px;line-height:1}
+.names h1 span:last-child{font-size:52px}
+.names h1 span{display:block;padding:0 10px;background:linear-gradient(100deg,var(--wine) 35%,#d6ab8a 50%,var(--wine) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.names .amp{font-size:40px}
+.names h1 span{text-shadow:none;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
+@keyframes shine{from{background-position:120% 0}to{background-position:-130% 0}}
+.l{opacity:0;transform:translateY(16px);filter:blur(5px);transition:opacity 1.1s,transform 1.1s,filter 1.1s}
+.opened .l{opacity:1;transform:none;filter:none}
+.scroll{position:absolute;bottom:20px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lo);animation:nudge 1.8s ease-in-out infinite}
+.scroll::after{content:"";display:block;width:1px;height:28px;margin:6px auto 0;background:linear-gradient(var(--gold),transparent)}
+@keyframes nudge{50%{transform:translateY(7px)}}
+
+/* ---------- sections ---------- */
+section{position:relative;padding:52px 22px}
+.panel{position:relative;padding:36% 26px 40px}
+.panel>*{position:relative;z-index:1}
+.panel svg.arch{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
+.arch .fill{fill:rgba(255,251,248,.6);stroke:none}
+.arch path{fill:none;stroke:url(#goldline);stroke-linejoin:round}
+.arch .outer{stroke-width:1.6}.arch .inner{stroke-width:.8}
+.fl{position:absolute;z-index:2;pointer-events:none;-webkit-mask:radial-gradient(closest-side,#000 62%,#0000);mask:radial-gradient(closest-side,#000 62%,#0000)}
+.fl.tl{width:118px;top:-46px;left:-50px}
+.fl.br{width:132px;bottom:-56px;right:-58px}
+.fl.tr{width:118px;top:-46px;right:-50px;transform:scaleX(-1)}
+.fl.bl{width:132px;bottom:-56px;left:-58px;transform:scaleX(-1)}
+section>.fl.tr,section>.fl.tl{top:-20px}
+section>.fl.bl{bottom:-30px}
+.panel>.fl.tl,.panel>.fl.tr{top:-74px;width:108px}
+
+.verse p{margin-top:6px}
+.verse .arabic{font-size:22px;overflow-wrap:anywhere}
+.panel{overflow-wrap:break-word}
+.family p{margin:6px 0}
+.family .script{font-size:46px}
+
+#count{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:6px}
+#count div{background:linear-gradient(170deg,#fffdfb,#f6e4de);border-radius:60px 60px 10px 10px;padding:24px 2px 10px;box-shadow:0 10px 18px rgba(120,70,70,.15),inset 0 0 0 1px rgba(184,137,90,.7),inset 0 0 0 4px #fffaf6,inset 0 0 0 5px rgba(184,137,90,.35)}
+#count b{display:block;font-size:34px;font-weight:400;color:var(--wine);font-variant-numeric:tabular-nums;line-height:1.1}
+#count b.tick{animation:flip .5s}
+#count span{font-size:10px;text-transform:uppercase;letter-spacing:.14em}
+@keyframes flip{from{transform:rotateX(-90deg);opacity:0}}
+
+#oval{position:relative;width:236px;height:306px;margin:16px auto 0;border-radius:50%;padding:5px;background:conic-gradient(from 30deg,var(--gold-lo),var(--gold-hi),var(--gold),var(--gold-hi),var(--gold-lo),var(--gold-hi),var(--gold-lo));box-shadow:0 18px 30px rgba(110,60,60,.25)}
+#oval .in{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;touch-action:none}
+#oval .back{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#fff,#f3dfd9)}
+#oval .back .script{font-size:60px}
+#scratch{position:absolute;inset:0;width:100%;height:100%;cursor:grab;transition:opacity 1s}
+#oval.shown #scratch{opacity:0;pointer-events:none}
+#beads{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);pointer-events:none}
+#oval .fl.br{width:120px;bottom:-30px;right:-48px}
+.hint{margin-top:30px;font-style:italic}
+
+.story{list-style:none;position:relative;margin-top:10px}
+.story::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:1px;background:linear-gradient(transparent,var(--gold) 8%,var(--gold) 92%,transparent)}
+.story li{position:relative;padding:18px 10px 18px;background:var(--blush) url(art/paper.jpg) center/360px}
+.story li+li{margin-top:22px}
+.story li::before{content:"";display:block;width:16px;height:16px;margin:0 auto 6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f0e2da 50%,#c9ae9f);box-shadow:0 0 0 3px var(--blush),0 0 0 4px var(--gold)}
+.story h3{font:38px/1.1 "Great Vibes",cursive;color:var(--wine)}
+
+.events{display:grid;gap:30px;margin-top:6px}
+.event{padding:30% 22px 28px}
+.event h3{font:42px/1.1 "Great Vibes",cursive;color:var(--wine)}
+.event .caps{margin:4px 0 8px}
+
+.venue-art{width:240px;max-width:100%;color:var(--gold);margin:6px 0 10px}
+.venue-art path{stroke-dasharray:2200;stroke-dashoffset:2200;transition:stroke-dashoffset 4s ease .3s}
+.in .venue-art path{stroke-dashoffset:0}
+
+.btn{display:inline-block;margin:12px 4px 0;padding:13px 22px;border-radius:40px;border:1px solid rgba(184,137,90,.8);background:linear-gradient(140deg,#e5aaa3,#c97f7a 55%,#b56c69);color:#fff;font:600 13px "Cormorant Garamond",serif;letter-spacing:.14em;white-space:nowrap;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 8px 16px rgba(120,55,60,.25),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .2s}
+.btn.ghost{background:linear-gradient(#fffdfb,#f6e6e0);color:var(--wine)}
+.btn:active{transform:scale(.95)}
+
+footer{position:relative;padding:70px 22px 90px}
+footer .script{font-size:50px}
+
+/* ---------- scroll reveal ---------- */
+.reveal>*{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.reveal.in>*{opacity:1;transform:none}
+.reveal>:nth-child(2){transition-delay:.12s}.reveal>:nth-child(3){transition-delay:.24s}.reveal>:nth-child(4){transition-delay:.36s}.reveal>:nth-child(5){transition-delay:.48s}.reveal>:nth-child(n+6){transition-delay:.6s}
+.reveal .fl{opacity:0;scale:.7;rotate:-8deg;transition:opacity 1.2s .2s,scale 1.4s cubic-bezier(.2,.8,.3,1.1) .2s,rotate 1.4s .2s}
+.reveal.in .fl{opacity:1;scale:1;rotate:0deg}
+.arch path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s ease .1s}
+.in .arch path,.opened .event .arch path{stroke-dashoffset:0}
+.reveal .arch .fill{opacity:0;transition:opacity 1s}.reveal.in .arch .fill{opacity:1}
+
+#petals{position:fixed;inset:0;margin:auto;width:min(100%,460px);height:100%;pointer-events:none;z-index:5}
+#sound{position:fixed;right:max(14px,calc(50% - 216px));bottom:16px;z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,250,246,.9);color:var(--wine);font-size:20px;cursor:pointer;box-shadow:0 6px 14px rgba(80,40,40,.25);opacity:0;visibility:hidden;transition:opacity .6s}
+.opened #sound{opacity:1;visibility:visible}
+#sound[aria-pressed=false]{text-decoration:line-through;color:#a88}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.l,.reveal>*,.reveal .fl{opacity:1;transform:none;filter:none;scale:1;rotate:0deg}.arch path,.venue-art path{stroke-dashoffset:0}#petals{display:none}}
+</style>
+</head>
+<body class="sealed">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <linearGradient id="goldline" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c7040"/><stop offset=".35" stop-color="#ecd0a2"/><stop offset=".6" stop-color="#b8895a"/><stop offset="1" stop-color="#ecd0a2"/></linearGradient>
+  <radialGradient id="bead" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#f4e8e2"/><stop offset="1" stop-color="#c7ab9c"/></radialGradient>
+</svg>
+
+<div id="wrap" aria-hidden="true">
+  <div class="veil vl"></div><div class="veil vr"></div>
+  <div class="band band-l"></div><div class="band band-r"></div>
+  <div class="bow"><i class="bl"></i><i class="br"></i><i class="bk"></i></div>
+</div>
+
+<div id="cover">
+  <div class="flap f-left"><canvas></canvas></div>
+  <div class="flap f-right"><canvas></canvas></div>
+  <div class="flap f-bottom"><canvas></canvas></div>
+  <div class="flap f-top"><canvas></canvas></div>
+  <p class="cover-text top" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ</p>
+  <button id="seal" aria-label="Open the invitation"><canvas class="half h1" width="300" height="300"></canvas><canvas class="half h2" width="300" height="300"></canvas></button>
+  <p class="cover-text bottom">Tap the seal to open</p>
+</div>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+<button id="sound" aria-label="Music on or off" aria-pressed="false">♪</button>
+
+<main>
+  <section id="hero">
+    <canvas id="card"></canvas>
+    <div class="names">
+      <p class="arabic l" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <p class="caps l">Together with their families<br>the Nikah of</p>
+      <h1 class="script"><span class="l">Akbar</span><span class="l amp">&amp;</span><span class="l">Suhanabanu</span></h1>
+      <p class="caps l">Sunday · 27 December 2026</p>
+      <p class="l">Pithadiya, India</p>
+    </div>
+    <span class="scroll" aria-hidden="true">Scroll</span>
+  </section>
+
+  <section class="reveal">
+    <div class="panel verse">
+      <img class="fl tl" src="art/floral-tl.jpg" alt="">
+      <p class="arabic" lang="ar" dir="rtl">وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+      <div class="pearls"></div>
+      <p><em>“And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy.”</em></p>
+      <p class="caps foil">Surah Ar-Rum 30:21</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="panel family">
+      <img class="fl br" src="art/floral-br.jpg" alt="">
+      <p><em>Assalamu Alaikum wa Rahmatullahi wa Barakatuh</em></p>
+      <div class="pearls"></div>
+      <p>With the blessings of Allah,<br>we request the honour of your presence at the Nikah of</p>
+      <p class="script">Akbar</p>
+      <p>son of<br><strong>Marhum Yushufbhai Hasanbhai Parmar</strong></p>
+      <p class="caps foil">with</p>
+      <p class="script">Suhanabanu</p>
+      <p>daughter of<br><strong>Firozbhai Yakubbhai Pathan</strong></p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <img class="fl tr" src="art/floral-tl.jpg" alt="">
+    <h2 class="script title">Counting the days</h2>
+    <div class="pearls"></div>
+    <div id="count" role="timer">
+      <div><b id="d">0</b><span>Days</span></div><div><b id="h">0</b><span>Hours</span></div>
+      <div><b id="m">0</b><span>Mins</span></div><div><b id="s">0</b><span>Secs</span></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="script title">Welcome</h2>
+    <div id="oval">
+      <svg id="beads" aria-hidden="true"></svg>
+      <div class="in">
+        <div class="back"><span class="script">A &amp; S</span><span class="caps foil">27 · 12 · 2026</span></div>
+        <canvas id="scratch" width="460" height="600" tabindex="0" role="button" aria-label="Scratch, or press Enter, to reveal"></canvas>
+      </div>
+      <img class="fl br" src="art/floral-br.jpg" alt="">
+    </div>
+    <p class="hint">Rub gently to reveal</p>
+  </section>
+
+  <section class="reveal">
+    <img class="fl bl" src="art/floral-br.jpg" alt="">
+    <h2 class="script title">Our Journey</h2>
+    <ul class="story">
+      <li><h3>Two families</h3><p>A cup of chai, a long conversation, and a quiet feeling of home.</p></li>
+      <li><h3>Istikhara</h3><p>We asked Allah for guidance, and our hearts were at ease.</p></li>
+      <li><h3>The Engagement</h3><p>Rings exchanged, surrounded by the duas of our elders.</p></li>
+      <li><h3>The Nikah</h3><p>In sha Allah, 27 December 2026.</p></li>
+    </ul>
+  </section>
+
+  <section class="reveal">
+    <h2 class="script title">Celebrations</h2>
+    <div class="pearls"></div>
+    <div class="events">
+      <div class="panel event"><h3>Mehndi</h3><p class="caps foil">Saturday · 26 December</p><p>4:00 PM onwards<br>Nagbai Mataji Temple, Pithadiya</p></div>
+      <div class="panel event"><img class="fl tl" src="art/floral-tl.jpg" alt=""><h3>Nikah</h3><p class="caps foil">Sunday · 27 December</p><p>10:00 AM<br>Machhu Kathiya Sai Suthar Vadi,<br>Ramji Temple Road, Fulvadi, Jetpur</p></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="panel">
+      <img class="fl tr" src="art/floral-tl.jpg" alt="">
+      <h2 class="script title">The Venue</h2>
+      <svg class="venue-art" viewBox="0 0 240 130" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M5 122h230M40 122V70h160v52M80 70C70 40 105 35 120 14c15 21 50 26 40 56M120 14V3M22 122V32h14v90M204 122V32h14v90M22 32q7-18 14 0M204 32q7-18 14 0M105 122V96q15-24 30 0v26M54 122V98q11-18 22 0v24M164 122V98q11-18 22 0v24"/>
+      </svg>
+      <p><strong>Machhu Kathiya Sai Suthar Vadi</strong><br>Ramji Temple Road, Fulvadi, Jetpur</p>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Machhu+Kathiya+Sai+Suthar+Vadi+Ramji+Temple+Road+Fulvadi+Jetpur">Open map</a>
+      <button class="btn ghost" id="cal">Add to calendar</button>
+    </div>
+  </section>
+
+  <footer class="reveal">
+    <img class="fl tl" src="art/floral-tl.jpg" alt="">
+    <img class="fl br" src="art/floral-br.jpg" alt="">
+    <p class="arabic" lang="ar" dir="rtl">بَارَكَ ٱللَّٰهُ لَكُمَا</p>
+    <div class="pearls"></div>
+    <p><em>Your duas are our greatest gift.</em></p>
+    <p class="script">Akbar &amp; Suhanabanu</p>
+  </footer>
+</main>
+
+<script>
+// The Nikah date/time (drives the countdown and calendar file).
+const NIKAH = new Date("2026-12-27T10:00:00+05:30");
+
+const $ = id => document.getElementById(id);
+const cover = $("cover");
+
+/* ---------- opening sequence ---------- */
+$("seal").onclick = () => {
+  if (cover.classList.contains("open")) return;
+  cover.classList.add("open");
+  try { navigator.vibrate?.(30); } catch {}
+  music(true);
+  setTimeout(() => $("wrap").classList.add("untie"), 2700);
+  setTimeout(() => {
+    document.body.classList.remove("sealed");
+    document.body.classList.add("opened");
+    document.querySelectorAll(".names .l").forEach((el, i) => el.style.transitionDelay = i * .35 + "s");
+  }, 3500);
+};
+
+/* ---------- countdown ---------- */
+function tick() {
+  const t = Math.max(0, Math.floor((NIKAH - Date.now()) / 1000));
+  [["d", Math.floor(t / 86400)], ["h", Math.floor(t / 3600) % 24], ["m", Math.floor(t / 60) % 60], ["s", t % 60]].forEach(([id, v]) => {
+    const el = $(id);
+    if (el.textContent == v) return;
+    el.textContent = v;
+    el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
+  });
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- calendar ---------- */
+$("cal").onclick = () => {
+  const stamp = x => x.toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Invitation//EN", "BEGIN:VEVENT",
+    "UID:nikah-akbar-suhanabanu", "DTSTAMP:" + stamp(new Date()), "DTSTART:" + stamp(NIKAH),
+    "DTEND:" + stamp(new Date(+NIKAH + 3 * 36e5)), "SUMMARY:Nikah of Akbar & Suhanabanu",
+    "LOCATION:Machhu Kathiya Sai Suthar Vadi\\, Ramji Temple Road\\, Fulvadi\\, Jetpur", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  a.download = "nikah.ics";
+  a.click();
+};
+
+/* ---------- gold arch frames, drawn to each panel's real size ---------- */
+const NS = "http://www.w3.org/2000/svg";
+function archPath(w, h, m) {
+  const A = m + w * .34, b = h - m, c = w / 2;
+  return `M${m} ${b}V${A}C${m} ${A - w * .2} ${c - w * .1} ${m + w * .12} ${c} ${m}` +
+         `C${c + w * .1} ${m + w * .12} ${w - m} ${A - w * .2} ${w - m} ${A}V${b}Z`;
+}
+function drawArch(panel) {
+  let svg = panel.querySelector(":scope > svg.arch");
+  if (!svg) {
+    svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "arch"); svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = '<path class="fill"/><path class="outer" pathLength="1"/><path class="inner" pathLength="1"/>';
+    panel.prepend(svg);
+  }
+  const { width: w, height: h } = panel.getBoundingClientRect();
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  const [fill, outer, inner] = svg.children;
+  fill.setAttribute("d", archPath(w, h, 2));
+  outer.setAttribute("d", archPath(w, h, 2));
+  inner.setAttribute("d", archPath(w, h, 9));
+}
+const ro = new ResizeObserver(es => es.forEach(e => drawArch(e.target)));
+document.querySelectorAll(".panel").forEach(p => { drawArch(p); ro.observe(p); });
+
+/* pearls around the photo oval */
+(function beads() {
+  const svg = $("beads"), W = 264, H = 334, n = 46;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2;
+    s += `<circle cx="${W / 2 + Math.cos(a) * (W / 2 - 6)}" cy="${H / 2 + Math.sin(a) * (H / 2 - 6)}" r="${i % 2 ? 3.4 : 4.6}" fill="url(#bead)"/>`;
+  }
+  svg.innerHTML = s;
+})();
+
+/* ---------- scroll reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---------- wax seal: embossed from a height map ---------- */
+function emboss(canvas, w, h, draw, tint, depth) {
+  const hm = document.createElement("canvas"); hm.width = w; hm.height = h;
+  const g = hm.getContext("2d", { willReadFrequently: true });
+  g.fillStyle = "#404040"; g.fillRect(0, 0, w, h);
+  g.filter = "blur(1.2px)"; draw(g);
+  const src = g.getImageData(0, 0, w, h).data;
+  canvas.width = w; canvas.height = h;
+  const c = canvas.getContext("2d"), out = c.createImageData(w, h);
+  const H = (x, y) => src[(Math.max(0, Math.min(h - 1, y)) * w + Math.max(0, Math.min(w - 1, x))) * 4] / 255;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const dx = (H(x + 1, y) - H(x - 1, y)) * depth, dy = (H(x, y + 1) - H(x, y - 1)) * depth;
+    const light = (dx * .6 + dy * .7 + .75) / Math.hypot(dx, dy, 1);
+    const k = .5 + light * .6 + (H(x, y) - .25) * .12;
+    const gloss = Math.pow(Math.max(0, light), 10) * 26;
+    const i = (y * w + x) * 4;
+    out.data[i] = tint[0] * k + gloss; out.data[i + 1] = tint[1] * k + gloss; out.data[i + 2] = tint[2] * k + gloss; out.data[i + 3] = 255;
+  }
+  c.putImageData(out, 0, 0);
+}
+const grey = v => `rgb(${v},${v},${v})`;
+const blob = (g, cx, cy) => {
+  g.beginPath();
+  for (let a = 0; a <= 6.3; a += .05) {
+    const r = 138 + Math.sin(a * 3) * 6 + Math.sin(a * 7 + 1) * 4;
+    g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+  }
+};
+function paintSeal() {
+  const tmp = document.createElement("canvas");
+  emboss(tmp, 300, 300, g => {
+    g.fillStyle = grey(165); blob(g, 150, 150); g.fill();
+    g.fillStyle = grey(90); g.beginPath(); g.arc(150, 150, 100, 0, 7); g.fill();
+    g.strokeStyle = grey(200); g.lineWidth = 5; g.beginPath(); g.arc(150, 150, 89, 0, 7); g.stroke();
+    for (let i = 0; i < 48; i++) { g.fillStyle = grey(190); g.beginPath(); g.arc(150 + Math.cos(i / 7.64) * 114, 150 + Math.sin(i / 7.64) * 114, 4, 0, 7); g.fill(); }
+    g.fillStyle = grey(235); g.font = "84px 'Great Vibes', cursive"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("A&S", 150, 156);
+  }, [205, 140, 132], 7);
+  document.querySelectorAll(".half").forEach(cv => {
+    const c = cv.getContext("2d"); c.clearRect(0, 0, 300, 300);
+    c.save(); blob(c, 150, 150); c.clip(); c.drawImage(tmp, 0, 0); c.restore();
+  });
+}
+
+/* ---------- photographic artwork ---------- */
+function useImage(src, apply) { const im = new Image(); im.onload = () => apply(im); im.src = src; }
+function coverFit(cv, im) {
+  const k = Math.max(cv.width / im.width, cv.height / im.height);
+  cv.getContext("2d").drawImage(im, (cv.width - im.width * k) / 2, (cv.height - im.height * k) / 2, im.width * k, im.height * k);
+}
+function paintArt() {
+  const w = Math.min(innerWidth, 460), h = innerHeight;
+  useImage("envelope.jpg", im => document.querySelectorAll(".flap canvas").forEach((cv, i) => {
+    cv.width = w; cv.height = h; coverFit(cv, im);
+    const c = cv.getContext("2d"); // lighter flaps on top so the folds read
+    c.fillStyle = ["rgba(255,250,248,.2)", "rgba(255,250,248,.2)", "rgba(255,250,248,.3)", "rgba(255,250,248,.42)"][i];
+    c.fillRect(0, 0, w, h);
+  }));
+  // the card art is wider than a phone: squeeze slightly so the arch is not cut off
+  useImage("frame.jpg", im => {
+    const cv = $("card"); cv.width = w; cv.height = Math.max(h, 640);
+    const dh = Math.max(cv.height, cv.width * im.height / im.width);
+    const dw = Math.max(cv.width, Math.min(cv.width * 1.08, dh * im.width / im.height));
+    cv.getContext("2d").drawImage(im, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
+  });
+}
+
+/* ---------- scratch to reveal (photo.jpg shows behind the foil if present) ---------- */
+const scratch = $("scratch"), sc = scratch.getContext("2d", { willReadFrequently: true });
+function foil() {
+  useImage("envelope.jpg", im => {
+    sc.globalCompositeOperation = "source-over";
+    coverFit(scratch, im);
+    sc.fillStyle = "rgba(255,246,242,.25)"; sc.fillRect(0, 0, 460, 600);
+    sc.fillStyle = "#7a4a55"; sc.textAlign = "center"; sc.font = "60px 'Great Vibes', cursive";
+    sc.shadowColor = "#fff"; sc.shadowBlur = 16; sc.fillText("Scratch to reveal", 230, 312); sc.shadowBlur = 0;
+  });
+}
+let rubbing = false, moves = 0;
+function rub(e) {
+  if (!rubbing) return;
+  const b = scratch.getBoundingClientRect();
+  sc.globalCompositeOperation = "destination-out"; sc.beginPath();
+  sc.arc((e.clientX - b.left) * 460 / b.width, (e.clientY - b.top) * 600 / b.height, 55, 0, 7); sc.fill();
+  if (++moves % 8) return;
+  try {
+    const px = sc.getImageData(0, 0, 460, 600).data; let clear = 0, n = 0;
+    for (let i = 3; i < px.length; i += 160) { n++; if (!px[i]) clear++; }
+    if (clear / n > .4) reveal();
+  } catch { if (moves > 60) reveal(); } // pixels unreadable when opened as a local file
+}
+function reveal() { $("oval").classList.add("shown"); burst(28); }
+scratch.onpointerdown = e => { rubbing = true; scratch.setPointerCapture(e.pointerId); rub(e); };
+scratch.onpointermove = rub;
+scratch.onpointerup = scratch.onpointercancel = () => rubbing = false;
+scratch.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); reveal(); } };
+useImage("photo.jpg", () => { const back = document.querySelector("#oval .back"); back.innerHTML = ""; back.style.background = "url(photo.jpg) center/cover"; });
+
+/* ---------- drifting petals ---------- */
+const pc = $("petals"), px = pc.getContext("2d");
+let flakes = [];
+const flake = y => ({ x: Math.random() * 460, y, r: 4 + Math.random() * 6, a: Math.random() * 7, v: .35 + Math.random() * .8, extra: false });
+function burst(n) { for (let i = 0; i < n; i++) flakes.push({ ...flake(-Math.random() * 300), v: 2 + Math.random() * 2, extra: true }); }
+for (let i = 0; i < 16; i++) flakes.push(flake(Math.random() * innerHeight));
+(function drift() {
+  const w = Math.min(innerWidth, 460);
+  if (pc.width !== w || pc.height !== innerHeight) { pc.width = w; pc.height = innerHeight; }
+  px.clearRect(0, 0, pc.width, pc.height);
+  if (document.body.classList.contains("opened")) {
+    flakes = flakes.filter(f => !(f.extra && f.y > pc.height));
+    for (const f of flakes) {
+      f.y += f.v; f.a += .02; f.x += Math.sin(f.a) * .6;
+      if (f.y > pc.height + 12) f.y = -12;
+      px.save(); px.translate(f.x % w, f.y); px.rotate(f.a); px.scale(1, .45 + Math.abs(Math.sin(f.a * 1.7)) * .55);
+      px.fillStyle = "rgba(221,160,165,.7)"; px.beginPath(); px.ellipse(0, 0, f.r, f.r * .65, 0, 0, 7); px.fill(); px.restore();
+    }
+  }
+  requestAnimationFrame(drift);
+})();
+
+/* ---------- soft chime melody, synthesised so no audio file is needed ---------- */
+let audio, loop, step = 0;
+function music(on) {
+  $("sound").setAttribute("aria-pressed", on);
+  clearInterval(loop);
+  if (!on) return audio?.suspend();
+  audio ??= new AudioContext(); audio.resume();
+  const notes = [293.7, 370, 440, 587.3, 440, 370, 329.6, 415.3, 493.9, 659.3, 493.9, 415.3];
+  loop = setInterval(() => {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+    o.type = "sine"; o.frequency.value = notes[step++ % notes.length];
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.06, t + .03); g.gain.exponentialRampToValueAtTime(.001, t + 2.2);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 2.3);
+  }, 520);
+}
+$("sound").onclick = () => music($("sound").getAttribute("aria-pressed") !== "true");
+document.addEventListener("visibilitychange", () => document.hidden && music(false));
+
+paintArt(); paintSeal(); foil();
+document.fonts.load("84px 'Great Vibes'").then(() => { paintSeal(); foil(); });
+</script>
+</body>
+</html>
