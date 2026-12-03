@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="gu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Nikah of Akbar & Suhanabanu · Sunday 27 December 2026 · Jetpur">
-<meta property="og:title" content="Nikah Invitation · Akbar & Suhanabanu">
-<meta property="og:description" content="Sunday · 27 December 2026 · Tap the seal to open">
+<meta name="description" content="અકબર & સુહાનાબાનુ ના શુભ નિકાહ · રવિવાર, ૨૭ ડિસેમ્બર ૨૦૨૬">
+<meta property="og:title" content="શુભ નિકાહ · અકબર & સુહાનાબાનુ">
+<meta property="og:description" content="રવિવાર · ૨૭ ડિસેમ્બર ૨૦૨૬ · ખોલવા માટે સીલ પર ટેપ કરો">
 <meta property="og:image" content="https://yogimer.github.io/nikah-invitation/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f6e6df">
-<title>Akbar &amp; Suhanabanu · Nikah</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<title>અકબર &amp; સુહાનાબાનુ · શુભ નિકાહ</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Rasa:ital,wght@0,400;0,600;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{
   --wine:#7a4a55; --ink:#5a4146; --rose:#c98c8a; --blush:#f6e6df;
@@ -182,6 +182,26 @@ footer .script{font-size:50px}
 .opened #sound{opacity:1;visibility:visible}
 #sound[aria-pressed=false]{text-decoration:line-through;color:#a88}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.l,.reveal>*,.reveal .fl{opacity:1;transform:none;filter:none;scale:1;rotate:0deg}.arch path,.venue-art path{stroke-dashoffset:0}#petals{display:none}}
+/* ---------- Gujarati typography ---------- */
+body{font-family:Rasa,"Cormorant Garamond",Georgia,serif;font-size:18px;line-height:1.7}
+.script{font-family:Rasa,serif;font-style:italic;font-weight:600;line-height:1.3}
+.title{font-size:36px}
+.caps{letter-spacing:.06em;font-size:14px;font-weight:600}
+.names .caps{font-size:14px}
+.names h1{font-size:54px;line-height:1.25}
+.names h1 span:last-child{font-size:44px}
+.names .amp{font-family:"Great Vibes",cursive;font-style:normal;font-weight:400;font-size:44px;line-height:1}
+.family .script{font-size:34px}
+.story h3{font:italic 600 28px/1.3 Rasa,serif}
+.event h3{font:italic 600 32px/1.3 Rasa,serif}
+#oval .back .script{font-size:46px}
+#count span{font-size:13px;letter-spacing:0}
+#count b{font-family:Rasa,serif;font-size:32px}
+footer .script{font-size:36px}
+.cover-text.bottom{letter-spacing:.08em;font-size:15px}
+.scroll{letter-spacing:.08em;font-size:14px}
+.btn{font:600 15px Rasa,serif;letter-spacing:.04em}
+.caps.foil{background:none;color:var(--gold-lo)}
 </style>
 </head>
 <body class="sealed">
@@ -203,24 +223,24 @@ footer .script{font-size:50px}
   <div class="flap f-bottom"><canvas></canvas></div>
   <div class="flap f-top"><canvas></canvas></div>
   <p class="cover-text top" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ</p>
-  <button id="seal" aria-label="Open the invitation"><canvas class="half h1" width="300" height="300"></canvas><canvas class="half h2" width="300" height="300"></canvas></button>
-  <p class="cover-text bottom">Tap the seal to open</p>
+  <button id="seal" aria-label="આમંત્રણ ખોલો"><canvas class="half h1" width="300" height="300"></canvas><canvas class="half h2" width="300" height="300"></canvas></button>
+  <p class="cover-text bottom">ખોલવા માટે સીલ પર ટેપ કરો</p>
 </div>
 
 <canvas id="petals" aria-hidden="true"></canvas>
-<button id="sound" aria-label="Music on or off" aria-pressed="false">♪</button>
+<button id="sound" aria-label="સંગીત ચાલુ કે બંધ" aria-pressed="false">♪</button>
 
 <main>
   <section id="hero">
     <canvas id="card"></canvas>
     <div class="names">
       <p class="arabic l" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-      <p class="caps l">Together with their families<br>the Nikah of</p>
-      <h1 class="script"><span class="l">Akbar</span><span class="l amp">&amp;</span><span class="l">Suhanabanu</span></h1>
-      <p class="caps l">Sunday · 27 December 2026</p>
-      <p class="l">Pithadiya, India</p>
+      <p class="caps l">પરિવારજનોની ઉપસ્થિતિમાં<br>શુભ નિકાહ</p>
+      <h1 class="script"><span class="l">અકબર</span><span class="l amp">&amp;</span><span class="l">સુહાનાબાનુ</span></h1>
+      <p class="caps l">રવિવાર · ૨૭ ડિસેમ્બર ૨૦૨૬</p>
+      <p class="l">પીઠડીયા, ગુજરાત</p>
     </div>
-    <span class="scroll" aria-hidden="true">Scroll</span>
+    <span class="scroll" aria-hidden="true">નીચે જુઓ</span>
   </section>
 
   <section class="reveal">
@@ -228,78 +248,78 @@ footer .script{font-size:50px}
       <img class="fl tl" src="art/floral-tl.jpg" alt="">
       <p class="arabic" lang="ar" dir="rtl">وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
       <div class="pearls"></div>
-      <p><em>“And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy.”</em></p>
-      <p class="caps foil">Surah Ar-Rum 30:21</p>
+      <p><em>“અને તેની નિશાનીઓમાંથી એ છે કે તેણે તમારા માટે તમારામાંથી જ જીવનસાથી બનાવ્યા, જેથી તમે તેમની પાસે સુકૂન મેળવો; અને તેણે તમારી વચ્ચે મોહબ્બત અને રહેમત મૂકી.”</em></p>
+      <p class="caps foil">સૂરહ અર-રૂમ ૩૦:૨૧</p>
     </div>
   </section>
 
   <section class="reveal">
     <div class="panel family">
       <img class="fl br" src="art/floral-br.jpg" alt="">
-      <p><em>Assalamu Alaikum wa Rahmatullahi wa Barakatuh</em></p>
+      <p><em>અસ્સલામુ અલૈકુમ વ રહમતુલ્લાહિ વ બરકાતુહુ</em></p>
       <div class="pearls"></div>
-      <p>With the blessings of Allah,<br>we request the honour of your presence at the Nikah of</p>
-      <p class="script">Akbar</p>
-      <p>son of<br><strong>Marhum Yushufbhai Hasanbhai Parmar</strong></p>
-      <p class="caps foil">with</p>
-      <p class="script">Suhanabanu</p>
-      <p>daughter of<br><strong>Firozbhai Yakubbhai Pathan</strong></p>
+      <p>અલ્લાહ તઆલાની અસીમ કૃપાથી<br>નીચેના શુભ નિકાહ પ્રસંગે આપને પધારવા ભાવભર્યું આમંત્રણ છે</p>
+      <p class="script">ચિ. અકબર</p>
+      <p><strong>મરહૂમ યુસુફભાઈ હસનભાઈ પરમાર</strong><br>ના સુપુત્ર</p>
+      <p class="caps foil">સંગ</p>
+      <p class="script">ચિ. સુહાનાબાનુ</p>
+      <p><strong>ફિરોઝભાઈ યાકુબભાઈ પઠાણ</strong><br>ની સુપુત્રી</p>
     </div>
   </section>
 
   <section class="reveal">
     <img class="fl tr" src="art/floral-tl.jpg" alt="">
-    <h2 class="script title">Counting the days</h2>
+    <h2 class="script title">શુભ ઘડીની રાહ</h2>
     <div class="pearls"></div>
     <div id="count" role="timer">
-      <div><b id="d">0</b><span>Days</span></div><div><b id="h">0</b><span>Hours</span></div>
-      <div><b id="m">0</b><span>Mins</span></div><div><b id="s">0</b><span>Secs</span></div>
+      <div><b id="d">0</b><span>દિવસ</span></div><div><b id="h">0</b><span>કલાક</span></div>
+      <div><b id="m">0</b><span>મિનિટ</span></div><div><b id="s">0</b><span>સેકન્ડ</span></div>
     </div>
   </section>
 
   <section class="reveal">
-    <h2 class="script title">Welcome</h2>
+    <h2 class="script title">સ્વાગતમ્</h2>
     <div id="oval">
       <svg id="beads" aria-hidden="true"></svg>
       <div class="in">
-        <div class="back"><span class="script">A &amp; S</span><span class="caps foil">27 · 12 · 2026</span></div>
-        <canvas id="scratch" width="460" height="600" tabindex="0" role="button" aria-label="Scratch, or press Enter, to reveal"></canvas>
+        <div class="back"><span class="script">અ &amp; સ</span><span class="caps foil">૨૭ · ૧૨ · ૨૦૨૬</span></div>
+        <canvas id="scratch" width="460" height="600" tabindex="0" role="button" aria-label="જોવા માટે ઘસો અથવા Enter દબાવો"></canvas>
       </div>
       <img class="fl br" src="art/floral-br.jpg" alt="">
     </div>
-    <p class="hint">Rub gently to reveal</p>
+    <p class="hint">હળવેથી ઘસીને જુઓ</p>
   </section>
 
   <section class="reveal">
     <img class="fl bl" src="art/floral-br.jpg" alt="">
-    <h2 class="script title">Our Journey</h2>
+    <h2 class="script title">અમારી સફર</h2>
     <ul class="story">
-      <li><h3>Two families</h3><p>A cup of chai, a long conversation, and a quiet feeling of home.</p></li>
-      <li><h3>Istikhara</h3><p>We asked Allah for guidance, and our hearts were at ease.</p></li>
-      <li><h3>The Engagement</h3><p>Rings exchanged, surrounded by the duas of our elders.</p></li>
-      <li><h3>The Nikah</h3><p>In sha Allah, 27 December 2026.</p></li>
+      <li><h3>બે પરિવાર</h3><p>ચાની પ્યાલી, લાંબી વાતો અને ઘર જેવી હૂંફ.</p></li>
+      <li><h3>ઇસ્તિખારા</h3><p>અલ્લાહ પાસે માર્ગદર્શન માંગ્યું, અને દિલને સુકૂન મળ્યું.</p></li>
+      <li><h3>સગાઈ</h3><p>વડીલોની દુઆઓ વચ્ચે વીંટીઓની આપ-લે થઈ.</p></li>
+      <li><h3>નિકાહ</h3><p>ઇન્શા અલ્લાહ, ૨૭ ડિસેમ્બર ૨૦૨૬.</p></li>
     </ul>
   </section>
 
   <section class="reveal">
-    <h2 class="script title">Celebrations</h2>
+    <h2 class="script title">શુભ પ્રસંગો</h2>
     <div class="pearls"></div>
     <div class="events">
-      <div class="panel event"><h3>Mehndi</h3><p class="caps foil">Saturday · 26 December</p><p>4:00 PM onwards<br>Nagbai Mataji Temple, Pithadiya</p></div>
-      <div class="panel event"><img class="fl tl" src="art/floral-tl.jpg" alt=""><h3>Nikah</h3><p class="caps foil">Sunday · 27 December</p><p>10:00 AM<br>Machhu Kathiya Sai Suthar Vadi,<br>Ramji Temple Road, Fulvadi, Jetpur</p></div>
+      <div class="panel event"><h3>મહેંદી</h3><p class="caps foil">શનિવાર · ૨૬ ડિસેમ્બર</p><p>સાંજે ૪:૦૦ કલાકે<br>નાગબાઈ માતાજી મંદિર, પીઠડીયા</p></div>
+      <div class="panel event"><img class="fl tl" src="art/floral-tl.jpg" alt=""><h3>નિકાહ</h3><p class="caps foil">રવિવાર · ૨૭ ડિસેમ્બર</p><p>સવારે ૧૦:૦૦ કલાકે<br>મચ્છુ કઠીયા સઈ સુથાર વાડી,<br>રામજી મંદિર રોડ, ફુલવાડી, જેતપુર</p></div>
     </div>
   </section>
 
   <section class="reveal">
     <div class="panel">
       <img class="fl tr" src="art/floral-tl.jpg" alt="">
-      <h2 class="script title">The Venue</h2>
+      <h2 class="script title">નિકાહ સ્થળ</h2>
       <svg class="venue-art" viewBox="0 0 240 130" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
         <path d="M5 122h230M40 122V70h160v52M80 70C70 40 105 35 120 14c15 21 50 26 40 56M120 14V3M22 122V32h14v90M204 122V32h14v90M22 32q7-18 14 0M204 32q7-18 14 0M105 122V96q15-24 30 0v26M54 122V98q11-18 22 0v24M164 122V98q11-18 22 0v24"/>
       </svg>
-      <p><strong>Machhu Kathiya Sai Suthar Vadi</strong><br>Ramji Temple Road, Fulvadi, Jetpur</p>
-      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Machhu+Kathiya+Sai+Suthar+Vadi+Ramji+Temple+Road+Fulvadi+Jetpur">Open map</a>
-      <button class="btn ghost" id="cal">Add to calendar</button>
+      <p><strong>મચ્છુ કઠીયા સઈ સુથાર વાડી</strong><br>રામજી મંદિર રોડ, ફુલવાડી, જેતપુર</p>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Machhu+Kathiya+Sai+Suthar+Vadi+Ramji+Temple+Road+Fulvadi+Jetpur">નકશો જુઓ</a>
+      <button class="btn ghost" id="cal">કેલેન્ડરમાં ઉમેરો</button>
     </div>
   </section>
 
@@ -308,8 +328,8 @@ footer .script{font-size:50px}
     <img class="fl br" src="art/floral-br.jpg" alt="">
     <p class="arabic" lang="ar" dir="rtl">بَارَكَ ٱللَّٰهُ لَكُمَا</p>
     <div class="pearls"></div>
-    <p><em>Your duas are our greatest gift.</em></p>
-    <p class="script">Akbar &amp; Suhanabanu</p>
+    <p><em>આપની દુઆઓ એ જ અમારી સૌથી મોટી ભેટ છે.</em></p>
+    <p class="script">અકબર &amp; સુહાનાબાનુ</p>
   </footer>
 </main>
 
@@ -339,8 +359,9 @@ function tick() {
   const t = Math.max(0, Math.floor((NIKAH - Date.now()) / 1000));
   [["d", Math.floor(t / 86400)], ["h", Math.floor(t / 3600) % 24], ["m", Math.floor(t / 60) % 60], ["s", t % 60]].forEach(([id, v]) => {
     const el = $(id);
-    if (el.textContent == v) return;
-    el.textContent = v;
+    if (el.dataset.v == v) return;
+    el.dataset.v = v;
+    el.textContent = String(v).replace(/\d/g, n => "૦૧૨૩૪૫૬૭૮૯"[n]);
     el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
   });
 }
@@ -351,8 +372,8 @@ $("cal").onclick = () => {
   const stamp = x => x.toISOString().replace(/[-:]|\.\d{3}/g, "");
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Invitation//EN", "BEGIN:VEVENT",
     "UID:nikah-akbar-suhanabanu", "DTSTAMP:" + stamp(new Date()), "DTSTART:" + stamp(NIKAH),
-    "DTEND:" + stamp(new Date(+NIKAH + 3 * 36e5)), "SUMMARY:Nikah of Akbar & Suhanabanu",
-    "LOCATION:Machhu Kathiya Sai Suthar Vadi\\, Ramji Temple Road\\, Fulvadi\\, Jetpur", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    "DTEND:" + stamp(new Date(+NIKAH + 3 * 36e5)), "SUMMARY:અકબર & સુહાનાબાનુ ના શુભ નિકાહ",
+    "LOCATION:મચ્છુ કઠીયા સઈ સુથાર વાડી\\, રામજી મંદિર રોડ\\, ફુલવાડી\\, જેતપુર", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
   a.download = "nikah.ics";
@@ -435,8 +456,8 @@ function paintSeal() {
     g.fillStyle = grey(90); g.beginPath(); g.arc(150, 150, 100, 0, 7); g.fill();
     g.strokeStyle = grey(200); g.lineWidth = 5; g.beginPath(); g.arc(150, 150, 89, 0, 7); g.stroke();
     for (let i = 0; i < 48; i++) { g.fillStyle = grey(190); g.beginPath(); g.arc(150 + Math.cos(i / 7.64) * 114, 150 + Math.sin(i / 7.64) * 114, 4, 0, 7); g.fill(); }
-    g.fillStyle = grey(235); g.font = "84px 'Great Vibes', cursive"; g.textAlign = "center"; g.textBaseline = "middle";
-    g.fillText("A&S", 150, 156);
+    g.fillStyle = grey(235); g.font = "italic 600 72px Rasa, serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("અ&સ", 150, 160);
   }, [205, 140, 132], 7);
   document.querySelectorAll(".half").forEach(cv => {
     const c = cv.getContext("2d"); c.clearRect(0, 0, 300, 300);
@@ -474,8 +495,8 @@ function foil() {
     sc.globalCompositeOperation = "source-over";
     coverFit(scratch, im);
     sc.fillStyle = "rgba(255,246,242,.25)"; sc.fillRect(0, 0, 460, 600);
-    sc.fillStyle = "#7a4a55"; sc.textAlign = "center"; sc.font = "60px 'Great Vibes', cursive";
-    sc.shadowColor = "#fff"; sc.shadowBlur = 16; sc.fillText("Scratch to reveal", 230, 312); sc.shadowBlur = 0;
+    sc.fillStyle = "#7a4a55"; sc.textAlign = "center"; sc.font = "italic 600 52px Rasa, serif";
+    sc.shadowColor = "#fff"; sc.shadowBlur = 16; sc.fillText("ઘસીને જુઓ", 230, 318); sc.shadowBlur = 0;
   });
 }
 let rubbing = false, moves = 0;
@@ -539,7 +560,7 @@ $("sound").onclick = () => music($("sound").getAttribute("aria-pressed") !== "tr
 document.addEventListener("visibilitychange", () => document.hidden && music(false));
 
 paintArt(); paintSeal(); foil();
-document.fonts.load("84px 'Great Vibes'").then(() => { paintSeal(); foil(); });
+Promise.all([document.fonts.load("italic 600 72px Rasa", "અસ"), document.fonts.load("84px 'Great Vibes'")]).then(() => { paintSeal(); foil(); });
 </script>
 </body>
 </html>
